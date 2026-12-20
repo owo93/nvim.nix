@@ -3,11 +3,11 @@
 
   nixConfig = {
     extra-substituters = [
-      "https://owo93-nvf.cachix.org"
+      "https://owo93.cachix.org"
     ];
 
     extra-trusted-public-keys = [
-      "owo93-nvf.cachix.org-1:6rW8rHiWKzlA5SuZZJgQOr7Ow3TOm/JvRN3OCs5MvHQ="
+      "owo93.cachix.org-1:/McnqDzJw0Cz8u0sIvb7qJBF1bejJoaqAEHcAUFhxzM="
     ];
   };
 
