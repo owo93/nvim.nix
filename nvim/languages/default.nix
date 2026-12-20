@@ -1,40 +1,14 @@
-_:
-let
-  languages = [
-    "css"
-    "json"
-    "json"
-    "lua"
-    "svelte"
-    "tex"
-    "toml"
-    "tsx"
-    "typescript"
-    "yaml"
+_: {
+  imports = [
+    ./treesitter.nix
+    ./options.nix
+    ./html.nix
+    ./lisp.nix
+    ./lua.nix
+    ./markdown.nix
+    ./nix.nix
+    ./python.nix
+    ./rust.nix
+    ./typst.nix
   ];
-in
-{
-  vim = {
-    lsp.enable = true;
-    treesitter = {
-      enable = true;
-      fold = true;
-      highlight.enable = true;
-      indent.enable = true;
-      addDefaultGrammars = true;
-      autotagHtml = true;
-    };
-
-    languages = {
-      enableFormat = true;
-      enableTreesitter = true;
-      enableExtraDiagnostics = true;
-    }
-    // builtins.listToAttrs (
-      map (name: {
-        inherit name;
-        value.enable = true;
-      }) languages
-    );
-  };
 }

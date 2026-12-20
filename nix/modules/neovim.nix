@@ -4,7 +4,7 @@ let
     pkgs:
     (inputs.nvf.lib.neovimConfiguration {
       inherit pkgs;
-      modules = [ (inputs.import-tree ../../nvim) ];
+      modules = [ ../../nvim ];
     }).neovim;
 in
 {

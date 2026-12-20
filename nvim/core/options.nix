@@ -38,7 +38,7 @@ _: {
     };
 
     luaConfigRC.fillchars =
-      # vim
+      # lua
       ''
         vim.opt.scrolloff = 999
         vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"

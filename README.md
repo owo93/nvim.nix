@@ -61,9 +61,6 @@ Or, if you only want the package:
 
 ## Layout
 
-Configuration modules under `nvim/` are discovered automatically through
-[import-tree](https://github.com/denful/import-tree), grouped by concern:
-
 ```text
 ├── README.md
 ├── flake.lock
@@ -73,7 +70,7 @@ Configuration modules under `nvim/` are discovered automatically through
     ├── code         # LSP and completion
     ├── core         # editor options and global keymaps
     ├── editor       # editing and navigation
-    ├── integrations # git, schemastore, wakatime
+    ├── plugins      # additional plugins
     ├── languages    # per-language configuration
     └── ui           # appearance and notifications
 ```
