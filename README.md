@@ -64,11 +64,11 @@ Or install system-wide:
 ├── flake.nix
 ├── nix              # flake-parts modules (packaging, devshell, checks)
 └── nvim             # nvf configuration modules
-    ├── code         # LSP and completion
-    ├── core         # editor options and global keymaps
-    ├── editor       # editing and navigation
-    ├── plugins      # additional plugins
+    ├── core         # options and global keymaps
+    ├── editor       # editing, completion and navigation
     ├── languages    # per-language configuration
+    ├── lsp          # LSP options
+    ├── plugins      # additional plugins
     └── ui           # appearance and notifications
 ```
 

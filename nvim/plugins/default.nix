@@ -1,7 +1,7 @@
 _: {
   imports = [
     ./gitsigns.nix
-    ./schemastore.nix
+    ./vim-fugitive.nix
     ./wakatime.nix
   ];
 }

@@ -1,10 +1,10 @@
 _: {
   imports = [
-    ./code
     ./core
     ./editor
     ./plugins
     ./languages
+    ./lsp
     ./ui
   ];
 }

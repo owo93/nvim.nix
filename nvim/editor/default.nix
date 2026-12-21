@@ -8,6 +8,5 @@ _: {
     ./snacks.nix
     ./surround.nix
     ./telescope.nix
-    ./vim-fugitive.nix
   ];
 }
