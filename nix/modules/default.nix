@@ -1,6 +1,6 @@
 _: {
   imports = [
-    ./neovim.nix
+    ./nvim.nix
     ./devshells.nix
     ./treefmt.nix
   ];

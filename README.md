@@ -36,25 +36,22 @@ inputs.nvf = {
 };
 ```
 
-Import the Home-Manager module:
+Install per-user using Home-Manager:
 
 ```nix
-homeConfigurations."o93" = home-manager.lib.homeManagerConfiguration {
-    inherit pkgs;
-
-    modules = [
-        inputs.nvf.modules.homeManager.default
-        ./home.nix
+{ inputs, pkgs, ... }: {
+    home.packages = [
+        inputs.nvf.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
-};
+}
 ```
 
-Or, if you only want the package:
+Or install system-wide:
 
 ```nix
-{ pkgs, inputs, ... }: {
-    home.packages = [
-        inputs.nvf.packages.${pkgs.system}.default
+{ inputs, pkgs, ... }: {
+    environment.systemPackages = [ 
+        inputs.nvf.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 }
 ```
@@ -73,4 +70,7 @@ Or, if you only want the package:
     ├── plugins      # additional plugins
     ├── languages    # per-language configuration
     └── ui           # appearance and notifications
+```
+
+```
 ```

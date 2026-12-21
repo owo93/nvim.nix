@@ -8,10 +8,6 @@ let
     }).neovim;
 in
 {
-  flake.modules.homeManager.default = { pkgs, ... }: {
-    home.packages = [ (mkNeovim pkgs) ];
-  };
-
   perSystem =
     {
       pkgs,
