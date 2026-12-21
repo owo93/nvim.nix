@@ -1,10 +1,7 @@
-# owo93's neovim flake
+# nvim.nix
 
 ![built with nix](https://img.shields.io/badge/-Built%20with%20Nix-darkslateblue)
 ![MIT License](https://img.shields.io/badge/license-MIT-blue)
-
-My personal neovim flake, built with [NVF](https://nvf.notashelf.dev). Intended
-to be distributed and installed as a Home-Manager module.
 
 ```text
 <─. (`─')_      (`─')  _     <─. (`─')  
@@ -19,42 +16,32 @@ to be distributed and installed as a Home-Manager module.
 
 ## Usage
 
-Run it directly:
+This Neovim derivation is meant to be used as-is. Try it first using:
 
-```console
-nix run github:owo93/nvf
+```sh
+nix run github:owo93/nvim.nix
 ```
 
-## Installation
+1. Add the flake as an input:
+   ```nix
+   inputs = { 
+       nvim = {
+           url = "github:owo93/nvim.nix.git?ref=main";
+           inputs.nixpkgs.follows = "nixpkgs";
+       };
+   };
+   ```
 
-Add this flake to your `inputs`:
-
-```nix
-inputs.nvf = {
-    url = "github:owo93/nvf.git?ref=main";
-    inputs.nixpkgs.follows = "nixpkgs";
-};
-```
-
-Install per-user using Home-Manager:
-
-```nix
-{ inputs, pkgs, ... }: {
-    home.packages = [
-        inputs.nvf.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
-}
-```
-
-Or install system-wide:
-
-```nix
-{ inputs, pkgs, ... }: {
-    environment.systemPackages = [ 
-        inputs.nvf.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
-}
-```
+2. Append the package to your preferred pacakges list (`home.packages` for
+   Home-Manager):
+   ```nix
+   { inputs, pkgs, ... }: {
+      environment.systemPackages = [
+          inputs.nvim.packages.${pkgs.stdenv.hostPlatform.system}.default
+          ...
+      ];
+   }
+   ```
 
 ## Layout
 
@@ -70,7 +57,4 @@ Or install system-wide:
     ├── lsp          # LSP options
     ├── plugins      # additional plugins
     └── ui           # appearance and notifications
-```
-
-```
 ```
