@@ -4,7 +4,7 @@ let
 in
 {
   vim = {
-    theme = {
+    theme = lib.mkDefault {
       enable = false;
     };
 
@@ -26,8 +26,10 @@ in
       };
     };
 
-    luaConfigRC.theme = entryBefore [ "pluginConfigs" "lazyConfigs" ] ''
-      vim.cmd.colorscheme("solarized-osaka")
-    '';
+    luaConfigRC.theme = lib.mkDefault (
+      entryBefore [ "pluginConfigs" "lazyConfigs" ] ''
+        vim.cmd.colorscheme("solarized-osaka")
+      ''
+    );
   };
 }
