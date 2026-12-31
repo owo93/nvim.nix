@@ -23,17 +23,21 @@
                 local parent = vim.fn.fnamemodify(buf, ':p:h:t')
                 local filename = vim.fn.fnamemodify(buf, ':t')
 
+                if filename == "" then
+                  return nil
+                end
+
                 local ft_icon, ft_color = devicons.get_icon_color(filename)
                 local modified = vim.bo[props.buf].modified
 
                 local display_filename = modified and ("[+] " .. filename) or filename
 
-                local icon_bg = ft_color
-                local icon_fg = helpers.contrast_color(ft_color)
+                local icon_bg = ft_color or "#000000"
+                local icon_fg = helpers.contrast_color(icon_bg)
                 local display = (parent ~= "" and (parent .. "/") or "") .. filename
 
                 if vim.api.nvim_get_option_value('modified', { buf = props.buf }) then
-                  display = '[+] ' .. Winbar
+                  display = '[+] ' .. display
                 end
 
                 return {
